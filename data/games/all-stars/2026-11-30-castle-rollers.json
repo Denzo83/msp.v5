@@ -1626,5 +1626,10 @@
       "them": 12
     }
   },
-  "venue": "Court 2"
+  "venue": "Court 2",
+  "official": {
+    "us": 50,
+    "them": 50,
+    "note": "Newy Bball logged this as a 50–50 draw. 57–47 is the real score from the replay."
+  }
 }
