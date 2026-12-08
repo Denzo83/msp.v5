@@ -124,6 +124,12 @@
       "default": "assets/players/rhys-ogle.jpg"
     }
   },
+  "taran-unicomb": {
+    "name": "Taran Unicomb",
+    "short": "T. Unicomb",
+    "aliases": [],
+    "images": {}
+  },
   "tim-pendlebury": {
     "name": "Tim Pendlebury",
     "short": "T. Pendlebury",
