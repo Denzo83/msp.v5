@@ -401,6 +401,12 @@
         '<span style="display:flex;flex-direction:column;align-items:flex-end"><span class="big" style="font-size:26px;line-height:1">' + lineVal(key, b) + '</span><span class="note small" style="font-weight:700">' + lbl + '</span></span></a>';
     };
     h += '<div class="wrap">';
+    const sInfo = ((D.teams[tid].seasons || {})[season !== 'all' ? season : last.s]) || {};
+    if (sInfo.seed || sInfo.finish) {
+      const o = (k) => k + (['th', 'st', 'nd', 'rd'][(k % 100 > 10 && k % 100 < 14) ? 0 : k % 10 < 4 ? k % 10 : 0]);
+      h += '<div class="note" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b style="color:var(--text)">' + esc(D.seasonName(season !== 'all' ? season : last.s)) + '</b>' +
+        (sInfo.seed ? '<span class="stag">' + o(sInfo.seed) + ' seed</span>' : '') + (sInfo.finish ? '<span class="stag">' + esc(sInfo.finish) + '</span>' : '') + '</div>';
+    }
     if (season !== 'all') h += seasonRecap(tid, season, G);
     h += '<div class="card"><div class="head"><span class="note small" style="font-weight:700;letter-spacing:.08em;display:flex;gap:8px;align-items:center;flex-wrap:wrap">LATEST RESULT · ' + fmtDY(last.date).toUpperCase() + roundTag(last) + '</span><a class="more" href="' + href(['game', tid, last.id], {}) + '">Box score</a></div>' +
       '<div class="board"><div>' + logoSq(tid) + esc(T.name) + '</div><div><div class="score">' + last.us + '<i>–</i>' + last.them + '</div><span class="resbadge" style="background:var(--' + resBg(last) + '-bg)">' + resWord(last) + '</span></div>' +
@@ -1142,14 +1148,16 @@
     const all = D.games.filter((g) => g.t === tid);
     const later = all.some((g) => (D.seasonIdx[g.s] || 0) > (D.seasonIdx[season] || 0));
     const gf = G.find((g) => g.round === 'gf');
-    if (!G.length || (!later && !gf)) return '';
+    const info = ((D.teams[tid].seasons || {})[season]) || {}; // seed / how the season ended, from teams.json
+    if (!G.length || (!later && !gf && !info.finish)) return '';
     const T = D.teams[tid], n = G.length, w = G.filter((g) => g.win).length;
     let best = 0, cur = 0;
     G.forEach((g) => { if (g.win) { cur++; best = Math.max(best, cur); } else cur = 0; });
     const big = G.filter((g) => g.win).sort((a, b) => (b.us - b.them) - (a.us - a.them))[0];
     const fin = G.filter((g) => g.po), fw = fin.filter((g) => g.win).length;
     const champ = gf && gf.win;
-    const finish = champ ? 'Champions' : gf ? 'Grand finalists' : fin.length ? 'Semi finalists' : 'Regular season';
+    const ord = (k) => k + (['th', 'st', 'nd', 'rd'][(k % 100 > 10 && k % 100 < 14) ? 0 : k % 10 < 4 ? k % 10 : 0]);
+    const finish = (champ ? 'Champions' : gf ? 'Grand finalists' : info.finish || (fin.length ? 'Semi finalists' : 'Regular season')) + (info.seed ? ' · ' + ord(info.seed) + ' seed' : '');
     const byP = {};
     G.forEach((g) => g.lines.forEach((l) => { (byP[l.p] = byP[l.p] || []).push(l); }));
     const minGp = Math.max(2, Math.ceil(G.filter((g) => !g.noStats).length * 0.4));

@@ -396,3 +396,5 @@ img { display: block; }
 .tiles.s7 > * { grid-column: span 3; padding-left: 10px; padding-right: 8px; }
 .tiles.s7 > :nth-child(-n+3) { grid-column: span 4; }
 @media (min-width: 900px) { .tiles.wide.s7 { grid-template-columns: repeat(7, minmax(0, 1fr)); } .tiles.wide.s7 > * { grid-column: auto; } }
+
+.stag { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--text); }

@@ -10,7 +10,13 @@
       "Pretty Good",
       "PrettyGood",
       "Pretty-good"
-    ]
+    ],
+    "seasons": {
+      "2026-spring": {
+        "seed": 2,
+        "finish": "Forfeited semi final"
+      }
+    }
   },
   "chuckers-chuckers": {
     "name": "Chuckers Chuckers",
@@ -35,6 +41,11 @@
       "All stars",
       "All Stars",
       "Allstars"
-    ]
+    ],
+    "seasons": {
+      "2026-spring": {
+        "seed": 1
+      }
+    }
   }
 }
