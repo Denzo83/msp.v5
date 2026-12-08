@@ -15,6 +15,15 @@
       "2026-spring": {
         "seed": 2,
         "finish": "Forfeited semi final"
+      },
+      "2025-spring": {
+        "seed": 1
+      },
+      "2026-summer": {
+        "seed": 1
+      },
+      "2026-winter": {
+        "seed": 1
       }
     }
   },
